@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loup Garou - توزيع الأدوار</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="timer-wrapper">
+    <div class="timer-container">
+        <div id="timerDisplay">05:00</div>
+    </div>
+    
+    <div class="timer-buttons">
+        <button id="startBtn" onclick="startTimer()">ابدأ النقاش ⏳</button>
+        <button id="resetBtn" onclick="resetTimer()">إعادة ضبط 🔄</button>
+    </div>
+</div>
+</div>
+    <div class="container">
+        <h1>لعبة المستذئب</h1>
+        <p>اضغط على البطاقة لكشف هويتك السرية...</p>
+        
+        <div class="card-container">
+            <div class="card" id="roleCard" onclick="revealRole()">
+                <div class="card-inner" id="cardInner">
+                    <div class="card-front">
+                        <div class="question-mark">?</div>
+                    </div>
+                    <div class="card-back" id="roleDisplay">
+                        <span id="roleIcon">🐺</span>
+                        <h2 id="roleName">مستذئب</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button class="reset-btn" onclick="resetCard()">لاعب جديد</button>
+        <div class="audio-controls">
+    <button id="musicToggle" onclick="toggleMusic()">تشغيل الموسيقى 🎵</button>
+</div>
+
+<audio id="bgMusic" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-15.mp3" type="audio/mpeg">
+
+</audio>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

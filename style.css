@@ -1,0 +1,184 @@
+:root {
+    --bg-color: #0b0d17;
+    --card-bg: rgba(255, 255, 255, 0.05);
+    --primary-glow: #6e45e2;
+    --secondary-glow: #88d3ce;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: radial-gradient(circle at center, #1a1a2e 0%, #020205 100%);
+    color: white;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.container { text-align: center; }
+
+h1 {
+    font-size: 2.5rem;
+    text-shadow: 0 0 20px var(--primary-glow);
+    margin-bottom: 10px;
+}
+
+/* حاوية البطاقة */
+.card-container {
+    perspective: 1000px;
+    margin: 40px auto;
+}
+
+.card {
+    width: 260px;
+    height: 380px;
+    cursor: pointer;
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform-style: preserve-3d;
+}
+
+/* الألوان المتحركة في الخلفية */
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+}
+
+.card-front {
+    background: linear-gradient(45deg, #232526, #414345);
+}
+
+.card-back {
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    transform: rotateY(180deg);
+}
+
+/* تأثير النيون للعلامة الاستفهامية */
+.question-mark {
+    font-size: 5rem;
+    color: #fff;
+    text-shadow: 0 0 15px var(--primary-glow);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.1); opacity: 1; }
+}
+
+/* تدوير البطاقة */
+.is-flipped { transform: rotateY(180deg); }
+
+.reset-btn {
+    padding: 12px 30px;
+    background: transparent;
+    border: 2px solid var(--secondary-glow);
+    color: white;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.reset-btn:hover {
+    background: var(--secondary-glow);
+    color: black;
+    box-shadow: 0 0 20px var(--secondary-glow);
+}
+.audio-controls {
+    margin-top: 20px;
+}
+
+#musicToggle {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px dashed var(--secondary-glow);
+    color: white;
+    padding: 8px 20px;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+.timer-section {
+    margin-bottom: 30px;
+}
+
+#timerDisplay {
+    font-size: 3.5rem;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 0 0 10px var(--secondary-glow), 0 0 20px var(--secondary-glow);
+    font-family: 'Courier New', Courier, monospace; /* خط رقمي */
+    letter-spacing: 5px;
+    margin-bottom: 15px;
+    transition: all 0.5s ease;
+}
+.timer-wrapper {
+    text-align: center;
+    margin: 20px 0;
+}
+
+#timerDisplay {
+    font-size: 4rem;
+    font-weight: 800;
+    color: #ffffff;
+    text-shadow: 0 0 15px rgba(110, 69, 226, 0.7), 0 0 30px rgba(136, 211, 206, 0.4);
+    font-family: 'Courier New', Courier, monospace;
+    margin-bottom: 15px;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+/* حالة التوتر عند اقتراب انتهاء الوقت */
+.low-time {
+    color: #ff4b2b !important;
+    text-shadow: 0 0 20px #ff4b2b !important;
+    animation: pulse-red 0.5s infinite;
+}
+
+@keyframes pulse-red {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.timer-buttons button {
+    padding: 12px 25px;
+    margin: 5px;
+    border-radius: 25px;
+    border: 2px solid #88d3ce;
+    background: transparent;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.timer-buttons button:hover {
+    background: #88d3ce;
+    color: #000;
+    box-shadow: 0 0 15px #88d3ce;
+}
+
+#resetBtn {
+    border-color: #ff4b2b;
+}
+
+#resetBtn:hover {
+    background: #ff4b2b;
+    color: white;
+}
